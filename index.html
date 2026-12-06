@@ -215,7 +215,7 @@ $('f_tgl').value='2027-07-15';
 // ---- daftar lunas Love Bali (SIMULASI)
 const LOVEBALI={}; // hash -> {kode,tgl}
 async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.trim().toUpperCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
-const mask=h=>h.slice(0,6)+'…'+h.slice(-4);
+const mask=h=>h.slice(0,6)+'-'+h.slice(-4);
 let CUR=null;
 $('b_lanjut').onclick=async()=>{
  const wna=$('f_wn').value==='WNA', bali=$('f_tuj').value==='Bali';
@@ -234,8 +234,8 @@ $('b_bayar').onclick=()=>{const k='LB-2027-'+String(Math.floor(Math.random()*900
 $('b_nanti').onclick=()=>{CUR.status='BELUM';$('msg_pwa').innerHTML='<span class="bad">Status belum lunas. Anda tetap dapat masuk dan membayar di loket Bank Persepsi.</span>';render()};
 function render(){
  $('qr').innerHTML='';
- const payload=JSON.stringify({kori:1,p:mask(CUR.hash),t:CUR.tgl,pwa:CUR.status});
- new QRCode($('qr'),{text:payload,width:150,height:150,colorDark:'#15305C'});
+ const payload='KORI|'+mask(CUR.hash)+'|'+CUR.tgl+'|PWA:'+CUR.status.replace(' ','_');
+ new QRCode($('qr'),{text:payload,width:150,height:150,colorDark:'#15305C',correctLevel:QRCode.CorrectLevel.M});
  const cls=CUR.status==='LUNAS'?'ok':CUR.status==='BELUM'?'bad':'';
  $('qrinfo').innerHTML='Status PWA pada QR: <span class="badge '+cls+'" style="'+(cls?'':'background:#5F6672')+'">'+CUR.status+'</span><br><span class="mono">'+payload+'</span>';
  $('tb_data').innerHTML=CUR.wajib?`<tr><td>Paspor tersamar</td><td class="mono">${mask(CUR.hash)}</td></tr><tr><td>Tanggal kedatangan</td><td>${CUR.tgl}</td></tr><tr><td>Status lunas</td><td>${CUR.status}</td></tr><tr><td>Nama, alamat, biometrik</td><td>Tidak dikirim</td></tr>`:'<tr><td colspan="2" class="note">Tidak ada data PWA karena bukan WNA tujuan Bali.</td></tr>';
