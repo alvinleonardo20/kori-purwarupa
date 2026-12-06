@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purwarupa KORI · Pungutan Wisatawan Asing lewat Formulir Kedatangan</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+:root{--navy:#15305C;--red:#A31621;--blue:#2F6DB5;--gray:#F1F2F4;--line:#DADDE3;--ink:#1F2329;--muted:#5F6672;--green:#385723;--amber:#B26B00}
+*{box-sizing:border-box}
+body{margin:0;font-family:Poppins,Arial,sans-serif;color:var(--ink);background:#fff;font-size:15px;line-height:1.5}
+header{background:var(--navy);color:#fff;padding:14px 20px;border-bottom:4px solid var(--red)}
+header h1{margin:0;font-size:20px;letter-spacing:.3px}
+header p{margin:2px 0 0;font-size:13px;opacity:.85}
+.sim{display:inline-block;background:var(--amber);color:#fff;font-weight:700;font-size:11px;padding:2px 8px;letter-spacing:.5px;vertical-align:middle}
+.real{display:inline-block;background:var(--green);color:#fff;font-weight:700;font-size:11px;padding:2px 8px;letter-spacing:.5px;vertical-align:middle}
+nav{display:flex;gap:0;border-bottom:1px solid var(--line);background:var(--gray);overflow-x:auto}
+nav button{font:inherit;font-weight:600;border:0;background:transparent;padding:12px 18px;cursor:pointer;color:var(--muted);border-bottom:3px solid transparent;white-space:nowrap}
+nav button.on{color:var(--navy);border-bottom-color:var(--navy);background:#fff}
+nav button .n{display:inline-block;width:22px;height:22px;border-radius:50%;background:var(--navy);color:#fff;font-size:12px;line-height:22px;text-align:center;margin-right:6px}
+main{max-width:1100px;margin:0 auto;padding:20px}
+section{display:none}section.on{display:block}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:800px){.grid{grid-template-columns:1fr}}
+.card{border:1px solid var(--line);border-radius:6px;background:#fff;overflow:hidden}
+.card .hd{background:var(--navy);color:#fff;font-weight:600;padding:8px 12px;font-size:14px}
+.card .hd.red{background:var(--red)}.card .hd.blue{background:var(--blue)}.card .hd.gray{background:var(--gray);color:var(--navy)}
+.card .bd{padding:12px}
+label{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-top:8px}
+input,select{font:inherit;width:100%;padding:8px 10px;border:1px solid var(--line);border-radius:4px;margin-top:3px}
+.btn{font:inherit;font-weight:600;border:0;border-radius:4px;padding:9px 14px;cursor:pointer;background:var(--navy);color:#fff;margin-top:10px}
+.btn.red{background:var(--red)}.btn.ghost{background:#fff;color:var(--navy);border:1px solid var(--navy)}
+.btn:disabled{opacity:.4;cursor:default}
+.note{font-size:12px;color:var(--muted)}
+.step{border-left:4px solid var(--blue);background:#F5F8FC;padding:10px 12px;margin-top:12px}
+.step.hide{display:none}
+.ok{color:var(--green);font-weight:700}.bad{color:var(--red);font-weight:700}
+.badge{display:inline-block;padding:4px 10px;border-radius:4px;font-weight:700;color:#fff}
+.badge.ok{background:var(--green);color:#fff}.badge.bad{background:var(--red);color:#fff}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th,td{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:var(--gray);color:var(--navy)}
+td.num,th.num{text-align:right;font-variant-numeric:tabular-nums}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+@media(max-width:800px){.kpi{grid-template-columns:1fr 1fr}}
+.kpi div{border:1px solid var(--line);border-radius:6px;padding:10px}
+.kpi b{display:block;font-size:24px;color:var(--navy)}
+.kpi b.r{color:var(--red)}
+.kpi span{font-size:12px;color:var(--muted)}
+.flow{display:flex;align-items:center;gap:6px;flex-wrap:wrap;font-size:13px;font-weight:600}
+.flow .box{border:1px solid var(--navy);padding:6px 10px;border-radius:4px;background:#fff}
+.flow .arr{color:var(--muted)}
+#qr{margin-top:10px}
+.qrwrap{display:flex;gap:14px;align-items:center;margin-top:10px}
+.mono{font-family:Consolas,monospace;font-size:12px;word-break:break-all}
+.bar{height:16px;background:var(--gray);border-radius:3px;overflow:hidden}
+.bar i{display:block;height:100%;background:var(--navy)}
+footer{border-top:1px solid var(--line);padding:14px 20px;font-size:12px;color:var(--muted);max-width:1100px;margin:0 auto}
+.warn{background:#FFF7E6;border:1px solid #F0D49A;padding:8px 12px;font-size:13px;border-radius:4px;margin-bottom:14px}
+</style>
+</head>
+<body>
+<header>
+ <h1>KORI · Purwarupa Konsep</h1>
+ <p>Pungutan bagi Wisatawan Asing (PWA) Bali menumpang formulir kedatangan wajib. Esai SASTEC Esai Nusantara 2026, subtema Pariwisata.</p>
+</header>
+<nav>
+ <button class="on" data-t="tagih"><span class="n">1</span>KORI-Tagih · Wisatawan</button>
+ <button data-t="pindai"><span class="n">2</span>KORI-Pindai · Petugas</button>
+ <button data-t="rapor"><span class="n">3</span>KORI-Rapor · Pemprov dan Ombudsman</button>
+ <button data-t="hitung"><span class="n">4</span>Kalkulator · Lampiran 1</button>
+ <button data-t="tentang"><span class="n">i</span>Nyata vs Simulasi</button>
+</nav>
+<main>
+<div class="warn"><b>Purwarupa konsep untuk lomba esai.</b> Bukan situs resmi All Indonesia, Love Bali, Ditjen Imigrasi, atau Pemprov Bali, dan tidak memproses pembayaran. Jangan memasukkan nomor paspor asli. Bagian berlabel <span class="sim">SIMULASI</span> memakai data contoh, bagian berlabel <span class="real">DATA NYATA</span> memakai angka resmi dan hitungan yang identik dengan Lampiran 1 esai.</div>
+
+<!-- ============ 1. TAGIH ============ -->
+<section id="tagih" class="on">
+<div class="grid">
+ <div class="card"><div class="hd">Simulasi formulir deklarasi kedatangan <span class="sim">SIMULASI</span></div><div class="bd">
+  <div class="note">Isian tujuan dan alamat memang sudah ada di formulir kedatangan. KORI hanya menambah satu langkah bila wisatawan asing bertujuan ke Bali.</div>
+  <label>Nama (contoh)</label><input id="f_nama" value="Alex Contoh">
+  <label>Kewarganegaraan</label>
+  <select id="f_wn"><option value="WNA" selected>Warga negara asing</option><option value="WNI">Warga Negara Indonesia</option></select>
+  <label>Nomor paspor (contoh, bukan asli)</label><input id="f_pas" value="X1234567">
+  <label>Provinsi tujuan</label>
+  <select id="f_tuj"><option>Bali</option><option>DKI Jakarta</option><option>Nusa Tenggara Barat</option><option>DI Yogyakarta</option></select>
+  <label>Alamat menginap</label><input id="f_alm" value="Jl. Contoh No. 1, Ubud">
+  <label>Tanggal kedatangan</label><input id="f_tgl" type="date">
+  <button class="btn" id="b_lanjut">Lanjut</button>
+
+  <div class="step hide" id="st_pwa">
+   <b>Langkah KORI-Tagih · PWA Bali Rp150.000</b>
+   <div class="note">Dasar: Pergub Bali 25/2025 Pasal 9 ayat (1), pembayaran melalui sistem yang terintegrasi dengan Love Bali.</div>
+   <label>Sudah bayar? Masukkan kode bukti (contoh: LB-2027-0001)</label>
+   <input id="f_kode" placeholder="LB-2027-....">
+   <button class="btn ghost" id="b_kode">Cek kode</button>
+   <button class="btn red" id="b_bayar">Bayar Rp150.000 lewat kanal Bank Persepsi (simulasi)</button>
+   <button class="btn ghost" id="b_nanti">Lewati, bayar di loket</button>
+   <div id="msg_pwa" style="margin-top:8px"></div>
+  </div>
+  <div class="step hide" id="st_bebas"><b>Tidak ada langkah PWA.</b> <span class="note">Langkah muncul hanya untuk warga negara asing bertujuan Bali. Formulir selesai seperti biasa.</span></div>
+ </div></div>
+
+ <div class="card"><div class="hd blue">Kode QR tunggal kedatangan <span class="sim">SIMULASI</span></div><div class="bd">
+  <div class="note">QR yang sama dipindai imigrasi, karantina, dan bea cukai. KORI hanya menambah satu bidang status PWA.</div>
+  <div class="qrwrap"><div id="qr"></div><div id="qrinfo" class="note">QR muncul setelah formulir selesai.</div></div>
+  <h4 style="margin:14px 0 6px;color:var(--navy)">Data yang dikirim Love Bali ke All Indonesia (satu arah)</h4>
+  <table><thead><tr><th>Elemen</th><th>Isi</th></tr></thead><tbody id="tb_data">
+   <tr><td colspan="2" class="note">Belum ada data.</td></tr></tbody></table>
+  <div class="note" style="margin-top:6px">Paspor dikirim dalam bentuk sidik SHA-256 tersamar. Nama, alamat, dan biometrik tidak dikirim (UU 27/2022 Pasal 16 ayat (2)).</div>
+ </div></div>
+</div>
+</section>
+
+<!-- ============ 2. PINDAI ============ -->
+<section id="pindai">
+<div class="grid">
+ <div class="card"><div class="hd">Layar petugas pemindai · Bandara I Gusti Ngurah Rai <span class="sim">SIMULASI</span></div><div class="bd">
+  <div class="flow"><span class="box">Love Bali (daftar lunas)</span><span class="arr">→ satu arah →</span><span class="box">All Indonesia (pencocokan)</span><span class="arr">→</span><span class="box">QR dipindai</span></div>
+  <button class="btn" id="b_scanku">Pindai QR dari layar 1</button>
+  <button class="btn ghost" id="b_scanacak">Pindai penumpang berikutnya (acak)</button>
+  <div id="hasil" style="margin-top:12px"></div>
+  <div class="note" style="margin-top:8px">Status belum lunas <b>tidak pernah menolak masuk</b>. Wisatawan diarahkan ke loket Bank Persepsi (Pasal 13) dan keputusan ada pada petugas loket, bukan imigrasi.</div>
+ </div></div>
+ <div class="card"><div class="hd gray">Antrean hari ini <span class="sim">SIMULASI</span></div><div class="bd">
+  <div class="kpi" style="grid-template-columns:repeat(3,1fr)">
+   <div><b id="k_scan">0</b><span>dipindai</span></div>
+   <div><b id="k_lunas">0</b><span>lunas di QR</span></div>
+   <div><b id="k_loket" class="r">0</b><span>diarahkan ke loket</span></div>
+  </div>
+  <table style="margin-top:10px"><thead><tr><th>Jam</th><th>Paspor tersamar</th><th>Status</th><th>Tindakan</th></tr></thead><tbody id="tb_q"></tbody></table>
+ </div></div>
+</div>
+</section>
+
+<!-- ============ 3. RAPOR ============ -->
+<section id="rapor">
+<div class="card"><div class="hd">Data resmi garis dasar <span class="real">DATA NYATA</span></div><div class="bd">
+ <div class="kpi">
+  <div><b>6.948.754</b><span>kunjungan wisman langsung ke Bali 2025 (Disparda Bali)</span></div>
+  <div><b>35,4%</b><span>kepatuhan PWA 2025 (Rp369 M ÷ Rp150.000 ÷ kunjungan)</span></div>
+  <div><b class="r">64,6%</b><span>jarak tiba dan lunas 2025</span></div>
+  <div><b class="r">Rp673 M</b><span>nilai lolos 2025, 1,82× yang terkumpul</span></div>
+ </div>
+ <div class="note" style="margin-top:6px">Sumber: Dinas Pariwisata Provinsi Bali (2026), ANTARA Bali (2026). Hitungan: Lampiran 1 esai.</div>
+</div></div>
+
+<div class="card" style="margin-top:16px"><div class="hd">Dasbor bulanan KORI-Rapor · contoh Januari–Desember 2028 <span class="sim">SIMULASI</span></div><div class="bd">
+ <div class="note">Data kedatangan per bulan di bawah ini <b>disimulasikan</b> dari rata-rata resmi 2025 dengan pola musiman contoh, dan kepatuhan bergerak menuju sasaran 75%. Tidak ada data asli 2028.</div>
+ <div class="kpi" style="margin-top:10px">
+  <div><b id="r_tiba">0</b><span>kedatangan WNA tujuan Bali</span></div>
+  <div><b id="r_lunas">0</b><span>berstatus lunas</span></div>
+  <div><b id="r_pat">0</b><span>kepatuhan tahunan</span></div>
+  <div><b id="r_jarak" class="r">0</b><span>jarak tiba dan lunas</span></div>
+ </div>
+ <svg id="chart" viewBox="0 0 1000 300" style="width:100%;margin-top:12px"></svg>
+ <div class="note" style="display:flex;gap:16px"><span>▮ <span style="color:var(--navy)">lunas</span></span><span>▮ <span style="color:var(--red)">belum lunas</span></span><span>— garis sasaran 75%</span></div>
+ <h4 style="margin:14px 0 6px;color:var(--navy)">Realisasi belanja PWA per bidang <span class="sim">SIMULASI</span></h4>
+ <div id="belanja"></div>
+ <div class="note">Porsi belanja adalah contoh tampilan. Dasbor asli memuat realisasi APBD yang dipublikasikan Pemprov Bali dan dapat diaudit Ombudsman.</div>
+</div></div>
+</section>
+
+<!-- ============ 4. KALKULATOR ============ -->
+<section id="hitung">
+<div class="grid">
+ <div class="card"><div class="hd">Masukan <span class="real">DATA NYATA</span></div><div class="bd">
+  <label>Kunjungan wisman langsung ke Bali 2025</label><input id="i_tiba" type="number" value="6948754">
+  <label>Kedatangan melalui udara 2025</label><input id="i_udara" type="number" value="6907585">
+  <label>Penerimaan PWA 2025 (Rp)</label><input id="i_terima" type="number" value="369000000000">
+  <label>Tarif PWA (Rp)</label><input id="i_tarif" type="number" value="150000">
+  <label>Sasaran kepatuhan (%)</label><input id="i_sas" type="number" value="75">
+  <label>Wisatawan yang mungkin dikecualikan (%)</label><input id="i_kec" type="number" value="20">
+  <div class="note" style="margin-top:8px">Sumber: Disparda Bali (2026) Tabel 4 dan 6, ANTARA Bali (2026), Pergub Bali 25/2025. Ubah angka untuk uji ketahanan.</div>
+ </div></div>
+ <div class="card"><div class="hd">Hasil · identik dengan Lampiran 1 dan 2 <span class="real">DIHITUNG NYATA</span></div><div class="bd">
+  <table><thead><tr><th>Kode</th><th>Angka</th><th class="num">Hasil</th></tr></thead><tbody id="tb_h"></tbody></table>
+ </div></div>
+</div>
+</section>
+
+<!-- ============ TENTANG ============ -->
+<section id="tentang">
+<div class="card"><div class="hd">Peta fitur ke modul esai dan status data</div><div class="bd">
+<table><thead><tr><th>Fitur purwarupa</th><th>Modul atau bagian esai</th><th>Dasar</th><th>Status</th></tr></thead><tbody>
+<tr><td>Langkah PWA muncul bila WNA bertujuan Bali</td><td>KORI-Tagih, Pembahasan C</td><td>Pergub Bali 25/2025 Ps 9(1)</td><td><span class="sim">SIMULASI</span></td></tr>
+<tr><td>Kode QR dengan bidang status PWA</td><td>KORI-Pindai, Gambar 3</td><td>Pergub Bali 25/2025 Ps 16</td><td><span class="sim">SIMULASI</span></td></tr>
+<tr><td>Data satu arah, paspor tersamar SHA-256</td><td>Lampiran 9, paragraf arah aliran data</td><td>Permen Imigrasi dan Pemasyarakatan 15/2026; UU 27/2022 Ps 16(2)</td><td>Logika nyata, data contoh</td></tr>
+<tr><td>Belum lunas diarahkan ke loket, tidak ditolak</td><td>Pagar pengaman</td><td>Pergub Bali 25/2025 Ps 13</td><td><span class="sim">SIMULASI</span></td></tr>
+<tr><td>Kepatuhan dan jarak tiba–lunas bulanan</td><td>KORI-Rapor, Lampiran 8</td><td>Saran Ombudsman RI Perwakilan Bali (2026b)</td><td><span class="sim">SIMULASI</span></td></tr>
+<tr><td>Garis dasar 2025</td><td>Pendahuluan, Gambar 1</td><td>Disparda Bali (2026), ANTARA Bali (2026)</td><td><span class="real">DATA NYATA</span></td></tr>
+<tr><td>Kalkulator K7–K27</td><td>Lampiran 1 dan 2</td><td>Hitungan penulis</td><td><span class="real">DIHITUNG NYATA</span></td></tr>
+</tbody></table>
+<p class="note">Kode sumber satu berkas HTML tanpa server. Pembayaran, pemindaian, dan antrean tidak terhubung ke sistem mana pun.</p>
+</div></div>
+</section>
+</main>
+<footer>Purwarupa KORI · I Dewa Putu Sanjaya Ditha, Politeknik Keuangan Negara STAN · SASTEC Esai Nusantara 2026. Konsep akademik, bukan layanan pemerintah.</footer>
+
+<script>
+const $=id=>document.getElementById(id);
+const fmt=n=>Math.round(n).toLocaleString('id-ID');
+const pct=(x,d=1)=>(x*100).toFixed(d).replace('.',',')+'%';
+const rpM=(x,d=2)=>'Rp'+(x/1e9).toLocaleString('id-ID',{minimumFractionDigits:d,maximumFractionDigits:d})+' M';
+document.querySelectorAll('nav button').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('nav button').forEach(x=>x.classList.toggle('on',x===b));
+ document.querySelectorAll('section').forEach(s=>s.classList.toggle('on',s.id===b.dataset.t));
+ if(b.dataset.t==='rapor')drawRapor();
+});
+$('f_tgl').value='2027-07-15';
+
+// ---- daftar lunas Love Bali (SIMULASI)
+const LOVEBALI={}; // hash -> {kode,tgl}
+async function sha(s){const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(s.trim().toUpperCase()));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+const mask=h=>h.slice(0,6)+'…'+h.slice(-4);
+let CUR=null;
+$('b_lanjut').onclick=async()=>{
+ const wna=$('f_wn').value==='WNA', bali=$('f_tuj').value==='Bali';
+ $('st_pwa').classList.toggle('hide',!(wna&&bali)); $('st_bebas').classList.toggle('hide',wna&&bali);
+ CUR={hash:await sha($('f_pas').value),tgl:$('f_tgl').value,wajib:wna&&bali,status:wna&&bali?'BELUM':'TIDAK WAJIB'};
+ if(!(wna&&bali)) render();
+};
+$('b_kode').onclick=()=>{
+ const k=$('f_kode').value.trim().toUpperCase();
+ if(/^LB-\d{4}-\d{4}$/.test(k)){LOVEBALI[CUR.hash]={kode:k,tgl:CUR.tgl};CUR.status='LUNAS';$('msg_pwa').innerHTML='<span class="ok">Kode cocok dengan daftar Love Bali (simulasi). Status lunas.</span>'}
+ else $('msg_pwa').innerHTML='<span class="bad">Format kode tidak dikenali. Contoh: LB-2027-0001.</span>';
+ render();
+};
+$('b_bayar').onclick=()=>{const k='LB-2027-'+String(Math.floor(Math.random()*9000)+1000);LOVEBALI[CUR.hash]={kode:k,tgl:CUR.tgl};CUR.status='LUNAS';
+ $('msg_pwa').innerHTML='<span class="ok">Pembayaran simulasi berhasil. Kode bukti '+k+'.</span>';render()};
+$('b_nanti').onclick=()=>{CUR.status='BELUM';$('msg_pwa').innerHTML='<span class="bad">Status belum lunas. Anda tetap dapat masuk dan membayar di loket Bank Persepsi.</span>';render()};
+function render(){
+ $('qr').innerHTML='';
+ const payload=JSON.stringify({kori:1,p:mask(CUR.hash),t:CUR.tgl,pwa:CUR.status});
+ new QRCode($('qr'),{text:payload,width:150,height:150,colorDark:'#15305C'});
+ const cls=CUR.status==='LUNAS'?'ok':CUR.status==='BELUM'?'bad':'';
+ $('qrinfo').innerHTML='Status PWA pada QR: <span class="badge '+cls+'" style="'+(cls?'':'background:#5F6672')+'">'+CUR.status+'</span><br><span class="mono">'+payload+'</span>';
+ $('tb_data').innerHTML=CUR.wajib?`<tr><td>Paspor tersamar</td><td class="mono">${mask(CUR.hash)}</td></tr><tr><td>Tanggal kedatangan</td><td>${CUR.tgl}</td></tr><tr><td>Status lunas</td><td>${CUR.status}</td></tr><tr><td>Nama, alamat, biometrik</td><td>Tidak dikirim</td></tr>`:'<tr><td colspan="2" class="note">Tidak ada data PWA karena bukan WNA tujuan Bali.</td></tr>';
+}
+
+// ---- PINDAI
+let nS=0,nL=0,nK=0;
+function addRow(h,lunas,jam){
+ nS++; lunas?nL++:nK++;
+ $('k_scan').textContent=nS;$('k_lunas').textContent=nL;$('k_loket').textContent=nK;
+ const tr=document.createElement('tr');
+ tr.innerHTML=`<td>${jam}</td><td class="mono">${h}</td><td>${lunas?'<span class="ok">LUNAS</span>':'<span class="bad">BELUM</span>'}</td><td>${lunas?'Lewat normal':'<button class="btn red" style="margin:0;padding:3px 8px;font-size:12px">Loket: bayar</button>'}</td>`;
+ const b=tr.querySelector('button'); if(b) b.onclick=()=>{tr.children[2].innerHTML='<span class="ok">LUNAS (loket)</span>';tr.children[3].textContent='Dibayar di loket Ps 13';nK--;nL++;$('k_lunas').textContent=nL;$('k_loket').textContent=nK};
+ $('tb_q').prepend(tr);
+}
+function showHasil(lunas,h){
+ $('hasil').innerHTML=lunas?`<div class="badge ok" style="font-size:18px">LUNAS · lewat normal</div><div class="note mono">${h}</div>`
+ :`<div class="badge bad" style="font-size:18px">BELUM LUNAS · arahkan ke loket Bank Persepsi</div><div class="note mono">${h}</div>`;
+}
+const jam=()=>new Date().toTimeString().slice(0,5);
+$('b_scanku').onclick=()=>{
+ if(!CUR||!CUR.wajib){$('hasil').innerHTML='<span class="note">Isi formulir WNA tujuan Bali di layar 1 dahulu.</span>';return}
+ const lunas=!!LOVEBALI[CUR.hash]; showHasil(lunas,mask(CUR.hash)); addRow(mask(CUR.hash),lunas,jam());
+};
+$('b_scanacak').onclick=async()=>{
+ const h=mask(await sha('SIM'+Math.random())); const lunas=Math.random()<0.75; // contoh pada sasaran 75%
+ showHasil(lunas,h); addRow(h,lunas,jam());
+};
+
+// ---- RAPOR (SIMULASI)
+const BASE=6948754, POLA=[0.92,0.85,0.88,0.93,0.95,1.02,1.15,1.17,1.05,1.0,0.98,1.10]; // pola musiman contoh
+const PAT=[0.55,0.57,0.59,0.61,0.63,0.65,0.67,0.69,0.71,0.73,0.74,0.75]; // lintasan contoh menuju 75%
+const BLN=['Jan','Feb','Mar','Apr','Mei','Jun','Jul','Agu','Sep','Okt','Nov','Des'];
+function drawRapor(){
+ const s=POLA.reduce((a,b)=>a+b,0);
+ const tiba=POLA.map(p=>BASE*p/s), lunas=tiba.map((t,i)=>t*PAT[i]);
+ const T=tiba.reduce((a,b)=>a+b,0), L=lunas.reduce((a,b)=>a+b,0);
+ $('r_tiba').textContent=fmt(T);$('r_lunas').textContent=fmt(L);$('r_pat').textContent=pct(L/T);$('r_jarak').textContent=pct(1-L/T);
+ const mx=Math.max(...tiba), W=1000,H=300,pad=40,bw=(W-pad*2)/12*0.7;
+ let g='';
+ tiba.forEach((t,i)=>{const x=pad+i*(W-pad*2)/12+6, ht=(H-60)*t/mx, hl=ht*PAT[i];
+  g+=`<rect x="${x}" y="${H-30-ht}" width="${bw}" height="${ht-hl}" fill="#A31621"/><rect x="${x}" y="${H-30-hl}" width="${bw}" height="${hl}" fill="#15305C"/>`;
+  g+=`<text x="${x+bw/2}" y="${H-12}" font-size="14" text-anchor="middle" fill="#5F6672">${BLN[i]}</text>`;
+  g+=`<text x="${x+bw/2}" y="${H-34-ht}" font-size="12" text-anchor="middle" fill="#15305C">${Math.round(PAT[i]*100)}%</text>`});
+ $('chart').innerHTML=g;
+ const B=[['Pelindungan kebudayaan (desa adat)',0.45],['Pengelolaan sampah',0.25],['Lingkungan alam dan air',0.20],['Layanan dan pengawasan wisatawan',0.10]];
+ $('belanja').innerHTML=B.map(([n,p])=>`<div style="display:grid;grid-template-columns:260px 1fr 60px;gap:8px;align-items:center;margin:4px 0;font-size:13px"><span>${n}</span><div class="bar"><i style="width:${p*100}%"></i></div><b>${Math.round(p*100)}%</b></div>`).join('');
+}
+
+// ---- KALKULATOR (NYATA)
+function hitung(){
+ const A=+$('i_tiba').value, U=+$('i_udara').value, R=+$('i_terima').value, T=+$('i_tarif').value, S=+$('i_sas').value/100, E=+$('i_kec').value/100;
+ const pay=R/T, k=pay/A, lolos=(A-pay)*T, hari=U/365;
+ const rows=[
+  ['K6','Pembayar tersirat 2025',fmt(pay)],
+  ['K7','Kepatuhan 2025',pct(k)],
+  ['K8','Kunjungan tidak membayar',fmt(A-pay)],
+  ['K9','Nilai lolos 2025',rpM(lolos)],
+  ['K10','Lolos terhadap terkumpul',(lolos/R).toFixed(2).replace('.',',')+' kali'],
+  ['K12','Nilai per 10 poin kepatuhan',rpM(0.1*A*T)+' per tahun'],
+  ['K13','Kedatangan udara per hari',fmt(hari)],
+  ['K14','Lolos per hari',fmt(hari*(1-k))],
+  ['K15','Nilai lolos per hari',rpM(hari*(1-k)*T)],
+  ['K15b','Lolos per hari pada sasaran',fmt(hari*(1-S))+'; '+rpM(hari*(1-S)*T)],
+  ['K19','Tambahan bila sasaran tercapai',rpM((S-k)*A*T)+' per tahun'],
+  ['K22','Batas biaya berulang (imbal jasa 3%)',rpM(0.03*R)+' per tahun'],
+  ['K23','Plafon kepatuhan terukur',pct(1-E,0)],
+  ['D','Kepatuhan bila '+Math.round(E*100)+'% dikecualikan',pct(pay/(A*(1-E)),2)],
+  ['K25','Jarak tiba dan lunas',pct(1-k)],
+  ['K27','Tambahan terhadap biaya berulang',Math.round((S-k)*A*T/(0.03*R))+' kali'],
+ ];
+ $('tb_h').innerHTML=rows.map(r=>`<tr><td>${r[0]}</td><td>${r[1]}</td><td class="num"><b>${r[2]}</b></td></tr>`).join('');
+}
+document.querySelectorAll('#hitung input').forEach(i=>i.oninput=hitung);hitung();
+</script>
+</body>
+</html>
